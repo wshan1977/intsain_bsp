@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "mimxrt700evk_hello_world_cm33_core0",
+			"path": "bsp/mimxrt700evk_hello_world_cm33_core0"
+		}
+	],
+	"settings": {
+		"git.ignoredRepositories": [
+			"d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00"
+		],
+		"git.autoRepositoryDetection": "openEditors"
+	}
+}

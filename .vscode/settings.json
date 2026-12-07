@@ -1,0 +1,16 @@
+{
+    "files.watcherExclude": {
+        "**/mcuxsdk_*/**": true
+    },
+    "search.exclude": {
+        "**/mcuxsdk_*/**": true
+    },
+    "git.repositoryScanIgnoredFolders": [
+        "mcuxsdk_26.09.00"
+    ],
+    "git.ignoredRepositories": [
+        "d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00"
+    ],
+    "git.autoRepositoryDetection": "openEditors",
+    "cmake.sourceDirectory": "D:/project/179_instain_bsp/source/bsp/mimxrt700evk_hello_world_cm33_core0"
+}

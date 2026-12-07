@@ -1,0 +1,13 @@
+# Large third-party trees (kept locally, not in git)
+mcuxsdk_26.09.00/
+tools/
+**/__repo__
+
+# Build output
+**/debug/
+**/release/
+**/build/
+*.elf
+*.bin
+*.hex
+*.map
