@@ -38,7 +38,7 @@ int main(void)
 
     PRINTF("MCUX SDK version: %s\r\n", MCUXSDK_VERSION_FULL_STR);
 
-    PRINTF("hello world.\r\n");
+    PRINTF("hello world.111\r\n");
 
     while (1)
     {

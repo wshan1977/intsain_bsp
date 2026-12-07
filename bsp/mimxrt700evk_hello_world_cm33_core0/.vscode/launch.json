@@ -9,7 +9,7 @@
         "elf": ""
       },
       "stopAtSymbol": "main",
-      "probeSerialNumber": "",
+      "probeSerialNumber": "50103662",
       "isAttach": false,
       "skipBuildBeforeDebug": false,
       "gdbInitCommands": [
