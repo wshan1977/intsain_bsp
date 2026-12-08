@@ -46,7 +46,7 @@ static const test_item_t s_tests[] = {
     {18, "test_pwm", test_pwm, "Timer / PWM"},
     {19, "test_rtc", test_rtc, "RTC"},
     {20, "test_buzzer", NULL, "Buzzer"},
-    {21, "test_usb", NULL, "USB"},
+    {21, "test_usb", test_usb, "USB"},
     {22, "test_external_io", NULL, "IrDA / Mini-DIN"},
     {23, "test_motor_en", NULL, "Motor Power EN"},
     {24, "test_wifi_sdio", NULL, "Wi-Fi SDIO 4-bit"},

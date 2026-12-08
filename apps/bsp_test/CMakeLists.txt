@@ -33,9 +33,15 @@ mcux_add_source(
             tests/test_gpio.c
             tests/test_pwm.c
             tests/test_rtc.c
+            tests/test_usb.c
+            tests/usb/usb_device_descriptor.c
+            tests/usb/usb_device_descriptor.h
 )
 
-mcux_add_include(INCLUDES . tests)
+mcux_add_include(INCLUDES . tests tests/usb)
+
+# USB device stack (test_usb): FreeRTOS OSA, buffers in cacheable RAM (stack does cache maintenance)
+mcux_add_macro(CC "-DUSB_STACK_FREERTOS -DUSB_DEVICE_CONFIG_BUFFER_PROPERTY_CACHEABLE=1")
 
 # cm33_core1 image for test_dualcore (apps/bsp_test_core1), built before this app and embedded
 # by tests/core1_image.S. Core1 always uses its RAM linked debug/release preset.
