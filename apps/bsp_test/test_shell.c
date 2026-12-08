@@ -44,7 +44,7 @@ static const test_item_t s_tests[] = {
     {16, "test_i2c", NULL, "RT798 I2C"},
     {17, "test_gpio", NULL, "RT798 GPIO"},
     {18, "test_pwm", NULL, "Timer / PWM"},
-    {19, "test_rtc", NULL, "RTC"},
+    {19, "test_rtc", test_rtc, "RTC"},
     {20, "test_buzzer", NULL, "Buzzer"},
     {21, "test_usb", NULL, "USB"},
     {22, "test_external_io", NULL, "IrDA / Mini-DIN"},

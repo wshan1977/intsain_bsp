@@ -17,6 +17,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | 1 | `test_boot` | SystemCoreClock = BOARD_BOOTCLOCKRUN_CORE_CLOCK(250 MHz) 확인 |
 | 3 | `test_wdt` | WWDT0: 카운트다운, 100 ms 피드로 2 s 유지, 1.5 s 무피드 시 타임아웃 검출 → 단독 실행 시 실제 WWDT 리셋 후 부팅 로그에서 `[PASS]` (`all`에서는 리셋 단계 생략) |
 | 5 | `test_rtos` | 태스크 2개(10 ms 주기) 1초 실행, 두 카운트 모두 100 ± 10% 확인 (Tick 정확도 포함) |
+| 19 | `test_rtc` | OSC32K 동작, 시각 설정/읽기, 2026-12-31 23:59:58 → 3 s 후 2027-01-01 00:00:01 (연/월/일 넘김), 2 s 후 알람 발생 |
 | 그 외 | — | 테이블에 등록만 됨 (N/A) |
 
 새 항목 추가: `tests/test_xxx.c` 작성 → `test_shell.h`에 선언 → `test_shell.c` 테이블의 NULL을 함수로 교체 → `CMakeLists.txt` SOURCES에 추가.
