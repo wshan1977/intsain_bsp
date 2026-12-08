@@ -30,6 +30,7 @@ test_result_t test_dualcore(void);
 test_result_t test_nor(void);
 test_result_t test_psram(void);
 test_result_t test_rtos(void);
+test_result_t test_i2c(void);
 test_result_t test_gpio(void);
 test_result_t test_pwm(void);
 test_result_t test_rtc(void);

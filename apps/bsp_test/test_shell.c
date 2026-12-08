@@ -41,7 +41,7 @@ static const test_item_t s_tests[] = {
     {13, "test_door_sw", NULL, "Door Power SW"},
     {14, "test_uart", NULL, "RT798 UART (motor B/D)"},
     {15, "test_spi", NULL, "RT798 SPI (STM32G474)"},
-    {16, "test_i2c", NULL, "RT798 I2C"},
+    {16, "test_i2c", test_i2c, "RT798 I2C"},
     {17, "test_gpio", test_gpio, "RT798 GPIO"},
     {18, "test_pwm", test_pwm, "Timer / PWM"},
     {19, "test_rtc", test_rtc, "RTC"},
