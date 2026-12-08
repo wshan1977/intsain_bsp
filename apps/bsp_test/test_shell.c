@@ -28,7 +28,7 @@ typedef struct
 static const test_item_t s_tests[] = {
     {1, "test_boot", test_boot, "RT798 Boot / Clock"},
     {2, "test_debug", NULL, "RT798 SWD / Debug"},
-    {3, "test_wdt", NULL, "RT798 Watchdog"},
+    {3, "test_wdt", test_wdt, "RT798 Watchdog"},
     {4, "test_dualcore", NULL, "RT798 Dual Core"},
     {5, "test_rtos", test_rtos, "RT798 FreeRTOS"},
     {6, "test_nor_boot", NULL, "External NOR Boot"},
@@ -90,10 +90,18 @@ static void print_help(void)
     }
 }
 
+static bool s_running_all;
+
+bool test_shell_running_all(void)
+{
+    return s_running_all;
+}
+
 static void run_all(void)
 {
     uint32_t pass = 0, fail = 0, na = 0;
 
+    s_running_all = true;
     for (uint32_t i = 0; i < TEST_COUNT; i++)
     {
         switch (run_item(&s_tests[i]))
@@ -109,6 +117,7 @@ static void run_all(void)
                 break;
         }
     }
+    s_running_all = false;
     PRINTF("\r\nSummary: PASS %u, FAIL %u, N/A %u\r\n", pass, fail, na);
 }
 

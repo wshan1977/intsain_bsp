@@ -16,10 +16,19 @@ typedef enum
 
 typedef test_result_t (*test_func_t)(void);
 
+#include <stdbool.h>
+
 void test_shell_task(void *param);
+
+/* true while "all" runs: tests skip steps that reset the board */
+bool test_shell_running_all(void);
 
 /* Test items (tests/test_xxx.c) */
 test_result_t test_boot(void);
+test_result_t test_wdt(void);
 test_result_t test_rtos(void);
+
+/* Called once at boot: prints reset cause and the result of a watchdog reset started by test_wdt */
+void test_wdt_check_reset(void);
 
 #endif /* TEST_SHELL_H_ */

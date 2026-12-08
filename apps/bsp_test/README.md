@@ -15,6 +15,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | No | 명령 | 내용 |
 |---|---|---|
 | 1 | `test_boot` | SystemCoreClock = BOARD_BOOTCLOCKRUN_CORE_CLOCK(250 MHz) 확인 |
+| 3 | `test_wdt` | WWDT0: 카운트다운, 100 ms 피드로 2 s 유지, 1.5 s 무피드 시 타임아웃 검출 → 단독 실행 시 실제 WWDT 리셋 후 부팅 로그에서 `[PASS]` (`all`에서는 리셋 단계 생략) |
 | 5 | `test_rtos` | 태스크 2개(10 ms 주기) 1초 실행, 두 카운트 모두 100 ± 10% 확인 (Tick 정확도 포함) |
 | 그 외 | — | 테이블에 등록만 됨 (N/A) |
 

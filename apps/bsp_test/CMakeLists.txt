@@ -22,6 +22,7 @@ mcux_add_source(
             test_shell.c
             test_shell.h
             tests/test_boot.c
+            tests/test_wdt.c
             tests/test_rtos.c
             fw_version.h
 )
