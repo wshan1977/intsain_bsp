@@ -29,7 +29,7 @@ static const test_item_t s_tests[] = {
     {1, "test_boot", test_boot, "RT798 Boot / Clock"},
     {2, "test_debug", NULL, "RT798 SWD / Debug"},
     {3, "test_wdt", test_wdt, "RT798 Watchdog"},
-    {4, "test_dualcore", NULL, "RT798 Dual Core"},
+    {4, "test_dualcore", test_dualcore, "RT798 Dual Core"},
     {5, "test_rtos", test_rtos, "RT798 FreeRTOS"},
     {6, "test_nor_boot", NULL, "External NOR Boot"},
     {7, "test_nor", test_nor, "Octal NOR Flash"},

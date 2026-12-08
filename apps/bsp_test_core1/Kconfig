@@ -1,0 +1,7 @@
+# L-100 BSP test firmware, cm33_core1 image
+
+mainmenu "L-100 BSP Test core1"
+
+source "${SdkRootDirPath}/Kconfig.mcuxpresso"
+
+osource "${SdkRootDirPath}/${project_board_port_path}/Kconfig"

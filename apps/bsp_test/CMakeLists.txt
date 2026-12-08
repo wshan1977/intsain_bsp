@@ -23,6 +23,9 @@ mcux_add_source(
             test_shell.h
             tests/test_boot.c
             tests/test_wdt.c
+            tests/test_dualcore.c
+            tests/dualcore_mailbox.h
+            tests/core1_image.S
             tests/test_nor.c
             tests/test_psram.c
             tests/test_rtos.c
@@ -32,6 +35,33 @@ mcux_add_source(
 )
 
 mcux_add_include(INCLUDES . tests)
+
+# cm33_core1 image for test_dualcore (apps/bsp_test_core1), built before this app and embedded
+# by tests/core1_image.S. Core1 always uses its RAM linked debug/release preset.
+if(CMAKE_BUILD_TYPE MATCHES "release")
+    set(CORE1_PRESET release)
+else()
+    set(CORE1_PRESET debug)
+endif()
+set(CORE1_DIR ${BSP_ROOT}/apps/bsp_test_core1)
+set(CORE1_BUILD_DIR ${CORE1_DIR}/${CORE1_PRESET})
+set(CORE1_BIN ${CORE1_BUILD_DIR}/core1_image.bin)
+if(NOT EXISTS ${CORE1_BUILD_DIR}/build.ninja)
+    message(STATUS "Configuring bsp_test_core1 (preset ${CORE1_PRESET})")
+    execute_process(COMMAND ${CMAKE_COMMAND} --preset ${CORE1_PRESET}
+                    WORKING_DIRECTORY ${CORE1_DIR} RESULT_VARIABLE core1_cfg_result)
+    if(NOT core1_cfg_result EQUAL 0)
+        message(FATAL_ERROR "bsp_test_core1 configure failed")
+    endif()
+endif()
+add_custom_target(${MCUX_SDK_PROJECT_NAME}_core1 ALL
+    COMMAND ${CMAKE_COMMAND} --build ${CORE1_BUILD_DIR}
+    BYPRODUCTS ${CORE1_BIN}
+    COMMENT "Building bsp_test_core1 (cm33_core1 image)"
+    USES_TERMINAL)
+add_dependencies(${MCUX_SDK_PROJECT_NAME} ${MCUX_SDK_PROJECT_NAME}_core1)
+target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE ${CORE1_BUILD_DIR})
+set_source_files_properties(${CMAKE_CURRENT_LIST_DIR}/tests/core1_image.S PROPERTIES OBJECT_DEPENDS ${CORE1_BIN})
 
 # BSP version X.Y.Z (common/bsp_version.h), regenerated on every build
 include(${BSP_ROOT}/cmake/bsp_version.cmake)
