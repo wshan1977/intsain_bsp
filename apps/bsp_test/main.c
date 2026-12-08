@@ -23,6 +23,7 @@ int main(void)
 
     PRINTF("\r\n==== %s | BSP %d.%d.%d (%s, %s) ====\r\n", APP_NAME, BSP_VERSION_MAJOR, BSP_VERSION_COMMIT,
            BSP_BUILD_NUMBER, BSP_COMMIT_ID, BSP_BUILD_TIME);
+    test_nor_boot_print_source();
     test_wdt_check_reset();
 
     /* Shell polls the console, so it runs at idle priority; test tasks run above it. */

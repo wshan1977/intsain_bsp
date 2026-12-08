@@ -26,6 +26,7 @@ mcux_add_source(
             tests/test_dualcore.c
             tests/dualcore_mailbox.h
             tests/core1_image.S
+            tests/test_nor_boot.c
             tests/test_nor.c
             tests/test_psram.c
             tests/test_rtos.c

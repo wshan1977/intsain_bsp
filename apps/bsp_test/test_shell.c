@@ -31,7 +31,7 @@ static const test_item_t s_tests[] = {
     {3, "test_wdt", test_wdt, "RT798 Watchdog"},
     {4, "test_dualcore", test_dualcore, "RT798 Dual Core"},
     {5, "test_rtos", test_rtos, "RT798 FreeRTOS"},
-    {6, "test_nor_boot", NULL, "External NOR Boot"},
+    {6, "test_nor_boot", test_nor_boot, "External NOR Boot"},
     {7, "test_nor", test_nor, "Octal NOR Flash"},
     {8, "test_psram", test_psram, "PSRAM"},
     {9, "test_lcd", NULL, "RGB LCDIF"},
