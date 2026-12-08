@@ -21,6 +21,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | 6 | `test_nor_boot` | 부트 ROM 결과(SYSCON0 ELS_BOOT_STATE0) 부팅 소스 = XSPI0 NOR·부팅 핀 표시, FCB "FCFB"(0x28000000)·이미지 헤더(0x28004000, 로드 주소 0x80000) 확인, RAM 실행 코드 = NOR 이미지 워드 단위 일치. 부팅 배너에도 boot source 표시 |
 | 7 | `test_nor` | XSPI0 Octal NOR(MX25UW51345G): OPI DDR Flash ID 제조사 0xC2, 마지막 4 KB 섹터 erase → 0xFF, 4 KB program(매 실행 다른 패턴) → AHB 읽기 일치, 정리 erase, 앞 64 KB 부트 영역 체크섬 불변 |
 | 8 | `test_psram` | XSPI2 HyperRAM(W958D6NB x16, 32 MB @0x60000000, 500 MHz): CK#/가변 latency 설정 확인, 32 MB 전 영역 (주소^seed) 및 반전 패턴 쓰기→캐시 flush→읽기 일치(속도 표시), 바이트/하프워드 1 KB, IP 명령 1 KB 쓰기/읽기 일치 |
+| 14 | `test_uart` | **미검증** (EVK에서 확인 안 함, 실제 L-100 보드에서 UART/핀 맞춰 확인 예정). EVK용 코드: LPUART4 TX P0_4 → RX P0_3 루프백(JP47/JP49 열고 JP47-1↔JP49-1), 115200/460800/921600 bps 256 B 에코 일치 |
 | 16 | `test_i2c` | LPI2C2(코덱 버스, 100 kHz): 버스 복구·주소 스캔, WM8962(0x1A) ACK + R15 칩 ID 0x6243 확인 / LPI2C15(PMIC 전용 패드): PCA9422(0x61) ACK + DEV_INFO 읽기 |
 | 17 | `test_gpio` | LED_BLUE(P0_17)/LED_GREEN(P0_18) 출력 high/low 3회 + 패드 읽기 일치(LED 깜빡임), SW5(P0_9) 해제 시 high → 10 s 안에 누르면 하강 엣지 인터럽트·low 확인 (작업자 입력 필요) |
 | 18 | `test_pwm` | CTIMER2(FRO0): 1 s 카운트 = 클럭 주파수 ±2 %, 1 ms 매치 인터럽트 1000 ±2 %회, P0_17(LED_BLUE) 1 kHz PWM duty 10/50/90 %: 주기 매치 500 ±2 %회/0.5 s, 펄스 매치 = 주기 수, MR 레지스터 duty ±1 %, LED 밝기 변화는 육안 (CTIMER 기능 핀은 GPIO로 레벨을 읽을 수 없음) |

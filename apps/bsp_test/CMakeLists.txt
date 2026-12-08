@@ -30,6 +30,7 @@ mcux_add_source(
             tests/test_nor.c
             tests/test_psram.c
             tests/test_rtos.c
+            tests/test_uart.c
             tests/test_i2c.c
             tests/test_gpio.c
             tests/test_pwm.c
