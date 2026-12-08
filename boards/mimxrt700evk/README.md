@@ -7,7 +7,8 @@ MIMXRT700-EVK Rev B2 + EVK-MAYA-W2(W266) 보드 파일. 모든 앱이 공용으�
 | `board_files.cmake` | 앱 CMakeLists.txt에서 include. 아래 파일을 빌드에 추가 |
 | `board.c/h` | 디버그 콘솔, MPU, XSPI/PSRAM 등 보드 공용 함수 (SDK 원본) |
 | `FreeRTOSConfigBoard.h` | FreeRTOS 보드 설정 (SDK 템플릿 FreeRTOSConfig.h가 include) |
-| `*_support.h`, `sdmmc_config.h`, `wifi_bt_config.h` | 디스플레이·PMIC·SDIO·Wi-Fi 보드 설정 헤더 (구현은 추후) |
+| `sdmmc_config.c/h` | uSDHC1 SDIO/SD 보드 설정 (SDK 원본). sdmmc 미들웨어를 쓰는 앱에서만 빌드 |
+| `*_support.h`, `wifi_bt_config.h` | 디스플레이·PMIC·Wi-Fi 보드 설정 헤더 (구현은 추후) |
 | `cm33_core0/clock_config.c/h` | BOARD_BootClockRUN (코어 250 MHz) |
 | `cm33_core0/pin_mux.c/h` | 핀 설정 (현재 디버그 UART만) |
 | `cm33_core0/hardware_init.c` | BOARD_InitHardware: MPU → 핀 → 클럭 → 디버그 콘솔 |

@@ -35,3 +35,13 @@ mcux_add_include(
     BASE_PATH ${BSP_BOARD_DIR}
     INCLUDES ${core_id}
 )
+
+# SDIO/SD host board config (uSDHC1), only for apps using the sdmmc middleware.
+# Overrides the SDK template sdmmc_config.c/h (generic, missing board functions).
+if(CONFIG_MCUX_COMPONENT_middleware.sdmmc.usdhc.template)
+    mcux_add_source(
+        BASE_PATH ${BSP_BOARD_DIR}
+        SOURCES sdmmc_config.c
+                sdmmc_config.h
+    )
+endif()

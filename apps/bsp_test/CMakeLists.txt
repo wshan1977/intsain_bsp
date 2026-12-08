@@ -36,6 +36,7 @@ mcux_add_source(
             tests/test_pwm.c
             tests/test_rtc.c
             tests/test_usb.c
+            tests/test_wifi_sdio.c
             tests/usb/usb_device_descriptor.c
             tests/usb/usb_device_descriptor.h
 )

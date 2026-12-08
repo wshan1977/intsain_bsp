@@ -49,7 +49,7 @@ static const test_item_t s_tests[] = {
     {21, "test_usb", test_usb, "USB"},
     {22, "test_external_io", NULL, "IrDA / Mini-DIN"},
     {23, "test_motor_en", NULL, "Motor Power EN"},
-    {24, "test_wifi_sdio", NULL, "Wi-Fi SDIO 4-bit"},
+    {24, "test_wifi_sdio", test_wifi_sdio, "Wi-Fi SDIO 4-bit"},
     {25, "test_wifi_basic", NULL, "Wi-Fi Firmware / AP"},
     {26, "test_ble_hci", NULL, "BLE UART / HCI"},
     {27, "test_wifi_antcfg", NULL, "Wi-Fi diversity config"},
