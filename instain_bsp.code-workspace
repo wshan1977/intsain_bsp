@@ -5,7 +5,7 @@
 		},
 		{
 			"name": "mimxrt700evk_hello_world_cm33_core0",
-			"path": "bsp/mimxrt700evk_hello_world_cm33_core0"
+			"path": "apps/hello_world"
 		}
 	],
 	"settings": {
