@@ -30,6 +30,10 @@ set "ROOT=%~dp0.."
 for %%I in ("%ROOT%") do set "ROOT=%%~fI"
 set "OUTDIR=%ROOT%\apps\%APP%\%PRESET%"
 
+rem toolchain for a CMake re-configure (VS Code sets these itself)
+if "%ARMGCC_DIR%"=="" set "ARMGCC_DIR=%ROOT%\tools\arm-gnu-toolchain-14.2"
+if "%SdkRootDirPath%"=="" set "SdkRootDirPath=%ROOT%\mcuxsdk_26.09.00\mcuxsdk"
+
 if "%JLINK_EXE%"=="" set "JLINK_EXE=C:\Program Files\SEGGER\JLink_V866\JLink.exe"
 if not exist "%JLINK_EXE%" (
     echo [ERROR] J-Link not found: %JLINK_EXE%

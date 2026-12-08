@@ -32,7 +32,7 @@ static const test_item_t s_tests[] = {
     {4, "test_dualcore", NULL, "RT798 Dual Core"},
     {5, "test_rtos", test_rtos, "RT798 FreeRTOS"},
     {6, "test_nor_boot", NULL, "External NOR Boot"},
-    {7, "test_nor", NULL, "Octal NOR Flash"},
+    {7, "test_nor", test_nor, "Octal NOR Flash"},
     {8, "test_psram", NULL, "PSRAM"},
     {9, "test_lcd", NULL, "RGB LCDIF"},
     {10, "test_dsi", NULL, "MIPI-DSI"},
