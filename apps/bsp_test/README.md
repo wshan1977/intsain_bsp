@@ -17,6 +17,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | 1 | `test_boot` | SystemCoreClock = BOARD_BOOTCLOCKRUN_CORE_CLOCK(250 MHz) 확인 |
 | 3 | `test_wdt` | WWDT0: 카운트다운, 100 ms 피드로 2 s 유지, 1.5 s 무피드 시 타임아웃 검출 → 단독 실행 시 실제 WWDT 리셋 후 부팅 로그에서 `[PASS]` (`all`에서는 리셋 단계 생략) |
 | 5 | `test_rtos` | 태스크 2개(10 ms 주기) 1초 실행, 두 카운트 모두 100 ± 10% 확인 (Tick 정확도 포함) |
+| 17 | `test_gpio` | LED_BLUE(P0_17)/LED_GREEN(P0_18) 출력 high/low 3회 + 패드 읽기 일치(LED 깜빡임), SW5(P0_9) 해제 시 high → 10 s 안에 누르면 하강 엣지 인터럽트·low 확인 (작업자 입력 필요) |
 | 19 | `test_rtc` | OSC32K 동작, 시각 설정/읽기, 2026-12-31 23:59:58 → 3 s 후 2027-01-01 00:00:01 (연/월/일 넘김), 2 s 후 알람 발생 |
 | 그 외 | — | 테이블에 등록만 됨 (N/A) |
 
