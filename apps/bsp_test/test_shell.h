@@ -27,6 +27,7 @@ bool test_shell_running_all(void);
 test_result_t test_boot(void);
 test_result_t test_wdt(void);
 test_result_t test_nor(void);
+test_result_t test_psram(void);
 test_result_t test_rtos(void);
 test_result_t test_gpio(void);
 test_result_t test_pwm(void);

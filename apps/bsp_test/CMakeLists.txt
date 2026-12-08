@@ -24,6 +24,7 @@ mcux_add_source(
             tests/test_boot.c
             tests/test_wdt.c
             tests/test_nor.c
+            tests/test_psram.c
             tests/test_rtos.c
             tests/test_gpio.c
             tests/test_pwm.c
