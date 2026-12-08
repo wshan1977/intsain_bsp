@@ -28,6 +28,7 @@ test_result_t test_boot(void);
 test_result_t test_wdt(void);
 test_result_t test_rtos(void);
 test_result_t test_gpio(void);
+test_result_t test_pwm(void);
 test_result_t test_rtc(void);
 
 /* Called once at boot: prints reset cause and the result of a watchdog reset started by test_wdt */

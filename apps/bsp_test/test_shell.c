@@ -43,7 +43,7 @@ static const test_item_t s_tests[] = {
     {15, "test_spi", NULL, "RT798 SPI (STM32G474)"},
     {16, "test_i2c", NULL, "RT798 I2C"},
     {17, "test_gpio", test_gpio, "RT798 GPIO"},
-    {18, "test_pwm", NULL, "Timer / PWM"},
+    {18, "test_pwm", test_pwm, "Timer / PWM"},
     {19, "test_rtc", test_rtc, "RTC"},
     {20, "test_buzzer", NULL, "Buzzer"},
     {21, "test_usb", NULL, "USB"},

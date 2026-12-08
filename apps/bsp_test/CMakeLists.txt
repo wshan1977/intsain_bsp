@@ -25,6 +25,7 @@ mcux_add_source(
             tests/test_wdt.c
             tests/test_rtos.c
             tests/test_gpio.c
+            tests/test_pwm.c
             tests/test_rtc.c
 )
 
