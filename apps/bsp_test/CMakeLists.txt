@@ -24,21 +24,12 @@ mcux_add_source(
             tests/test_boot.c
             tests/test_wdt.c
             tests/test_rtos.c
-            fw_version.h
 )
 
 mcux_add_include(INCLUDES . tests)
 
-# Build number / build time: fw_build_info.h is regenerated on every build
-set(FW_BUILD_INFO_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
-add_custom_target(fw_build_info ALL
-    COMMAND ${CMAKE_COMMAND} -DOUT=${FW_BUILD_INFO_DIR}/fw_build_info.h
-                             -DCOUNTER=${FW_BUILD_INFO_DIR}/fw_build_number.txt
-                             -P ${BSP_ROOT}/cmake/fw_build_info.cmake
-    BYPRODUCTS ${FW_BUILD_INFO_DIR}/fw_build_info.h
-    COMMENT "Generating fw_build_info.h"
-)
-add_dependencies(${MCUX_SDK_PROJECT_NAME} fw_build_info)
-target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE ${FW_BUILD_INFO_DIR})
+# BSP version X.Y.Z (common/bsp_version.h), regenerated on every build
+include(${BSP_ROOT}/cmake/bsp_version.cmake)
+bsp_add_build_info(${MCUX_SDK_PROJECT_NAME})
 
 mcux_convert_binary(BINARY ${APPLICATION_BINARY_DIR}/${MCUX_SDK_PROJECT_NAME}.bin)

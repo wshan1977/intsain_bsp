@@ -11,7 +11,9 @@
 #include "board.h"
 #include "app.h"
 #include "test_shell.h"
-#include "fw_version.h"
+#include "bsp_version.h"
+
+#define APP_NAME "L100 bsp-test-app"
 
 #define SHELL_TASK_STACK_WORDS (1024U)
 
@@ -19,8 +21,8 @@ int main(void)
 {
     BOARD_InitHardware();
 
-    PRINTF("\r\n==== %s %u.%u (build #%u, %s) ====\r\n", FW_NAME, FW_VERSION_MAJOR, FW_VERSION_MINOR,
-           FW_BUILD_NUMBER, FW_BUILD_TIME);
+    PRINTF("\r\n==== %s | BSP %d.%d.%d (%s, %s) ====\r\n", APP_NAME, BSP_VERSION_MAJOR, BSP_VERSION_COMMIT,
+           BSP_BUILD_NUMBER, BSP_COMMIT_ID, BSP_BUILD_TIME);
     test_wdt_check_reset();
 
     /* Shell polls the console, so it runs at idle priority; test tasks run above it. */

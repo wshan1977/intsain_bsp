@@ -22,3 +22,7 @@ mcux_add_source(
 mcux_convert_binary(BINARY ${APPLICATION_BINARY_DIR}/${MCUX_SDK_PROJECT_NAME}.bin)
 
 mcux_add_include(INCLUDES .)
+
+# BSP version X.Y.Z (common/bsp_version.h), regenerated on every build
+include(${BSP_ROOT}/cmake/bsp_version.cmake)
+bsp_add_build_info(${MCUX_SDK_PROJECT_NAME})

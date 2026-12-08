@@ -33,13 +33,9 @@ JLink.exe -device MIMXRT798S_M33_0 -if SWD -speed 4000 -autoconnect 1 -NoGui 1 -
 
 ## 펌웨어 버전
 
-부팅 시 콘솔 첫 줄에 출력된다.
+부팅 시 콘솔 첫 줄에 출력된다. 버전은 BSP 전체에 하나이며 모든 앱이 같은 값을 쓴다
+(규칙은 `common/bsp_version.h` 참조).
 
 ```
-==== L100 bsp-test-app 0.1 (build #12, 2026-12-08 14:13:43) ====
+==== L100 bsp-test-app | BSP 0.3.1 (a1b2c3d, 2026-12-08 15:10:00) ====
 ```
-
-- `0.1` : `fw_version.h`의 `FW_VERSION_MAJOR` / `FW_VERSION_MINOR` (릴리스 때 수동 변경)
-- `build #N`, 시각 : 빌드할 때마다 자동 갱신 (`cmake/fw_build_info.cmake` → `debug/generated/fw_build_info.h`).
-  빌드 번호는 빌드 폴더에 저장되므로 빌드 폴더를 지우면 1부터 다시 시작한다.
-  콘솔의 시각이 방금 빌드한 시각과 같으면 새 이미지가 올라간 것이다.
