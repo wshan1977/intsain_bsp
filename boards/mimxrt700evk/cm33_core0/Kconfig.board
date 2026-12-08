@@ -1,4 +1,4 @@
-config CUSTOM_APP_HELLO_WORLD
+config BSP_BOARD_MIMXRT700EVK_CM33_CORE0
     bool
     default y
     select MCUX_PRJSEG_config.arm.warn_as_error

@@ -1,0 +1,16 @@
+{
+  "version": "25.3",
+  "toolchainPath": "d:/project/179_instain_bsp/source/tools/arm-gnu-toolchain-14.2",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-v2-freestanding",
+  "projectName": "l100_bsp_test",
+  "sdk": {
+    "version": "26.9.0",
+    "path": "d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00\\mcuxsdk",
+    "boardId": "mimxrt700evk",
+    "deviceId": "MIMXRT798S",
+    "coreId": "cm33_core0"
+  }
+}

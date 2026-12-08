@@ -6,6 +6,10 @@
 		{
 			"name": "mimxrt700evk_hello_world_cm33_core0",
 			"path": "apps/hello_world"
+		},
+		{
+			"name": "l100_bsp_test",
+			"path": "apps/bsp_test"
 		}
 	],
 	"settings": {

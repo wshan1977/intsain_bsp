@@ -1,0 +1,58 @@
+{
+  "version": 7,
+  "cmakeMinimumRequired": {
+    "major": 3
+  },
+  "configurePresets": [
+    {
+      "name": "debug-env",
+      "displayName": "debug-env",
+      "hidden": true,
+      "environment": {
+        "ARMGCC_DIR": "d:/project/179_instain_bsp/source/tools/arm-gnu-toolchain-14.2",
+        "SdkRootDirPath": "d:/project/179_instain_bsp/source/mcuxsdk_26.09.00/mcuxsdk",
+        "MCUX_VENV_PATH": "",
+        "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "cacheVariables": {}
+    },
+    {
+      "name": "flash_debug-env",
+      "displayName": "flash_debug-env",
+      "hidden": true,
+      "environment": {
+        "ARMGCC_DIR": "d:/project/179_instain_bsp/source/tools/arm-gnu-toolchain-14.2",
+        "SdkRootDirPath": "d:/project/179_instain_bsp/source/mcuxsdk_26.09.00/mcuxsdk",
+        "MCUX_VENV_PATH": "",
+        "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}"
+      },
+      "cacheVariables": {}
+    },
+    {
+      "name": "flash_release-env",
+      "displayName": "flash_release-env",
+      "hidden": true,
+      "environment": {
+        "ARMGCC_DIR": "d:/project/179_instain_bsp/source/tools/arm-gnu-toolchain-14.2",
+        "SdkRootDirPath": "d:/project/179_instain_bsp/source/mcuxsdk_26.09.00/mcuxsdk",
+        "MCUX_VENV_PATH": "",
+        "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}"
+      },
+      "cacheVariables": {}
+    },
+    {
+      "name": "release-env",
+      "displayName": "release-env",
+      "hidden": true,
+      "environment": {
+        "ARMGCC_DIR": "d:/project/179_instain_bsp/source/tools/arm-gnu-toolchain-14.2",
+        "SdkRootDirPath": "d:/project/179_instain_bsp/source/mcuxsdk_26.09.00/mcuxsdk",
+        "MCUX_VENV_PATH": "",
+        "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}"
+      },
+      "cacheVariables": {}
+    }
+  ],
+  "buildPresets": []
+}

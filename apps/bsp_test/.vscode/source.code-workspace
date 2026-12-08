@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"name": "l100_bsp_test",
+			"path": ".."
+		}
+	],
+	"settings": {
+		"git.ignoredRepositories": [
+			"d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00"
+		],
+		"git.autoRepositoryDetection": "openEditors"
+	}
+}

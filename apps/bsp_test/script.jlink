@@ -1,0 +1,4 @@
+ExitOnError 1
+r
+loadfile d:/project/179_instain_bsp/source/apps/bsp_test/debug/l100_bsp_test_cm33_core0.bin 0x28000000
+qc
