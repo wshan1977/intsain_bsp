@@ -1,7 +1,8 @@
 /*
  * Checklist 5: RT798 FreeRTOS
  *
- * Creates two test tasks, lets them run for 1 s and checks that both counted.
+ * Creates two test tasks that count every 10 ms, lets them run for 1 s and checks that
+ * both counts are within RTOS_TEST_TOLERANCE_PCT of the expected value (checks tick timing too).
  */
 
 #include <stdbool.h>
@@ -14,6 +15,11 @@
 
 #define RTOS_TEST_TASK_STACK_WORDS (256U)
 #define RTOS_TEST_RUN_MS           (1000U)
+#define RTOS_TEST_PERIOD_MS        (10U)
+#define RTOS_TEST_TOLERANCE_PCT    (10U)
+#define RTOS_TEST_EXPECTED         (RTOS_TEST_RUN_MS / RTOS_TEST_PERIOD_MS)
+#define RTOS_TEST_MIN              (RTOS_TEST_EXPECTED - (RTOS_TEST_EXPECTED * RTOS_TEST_TOLERANCE_PCT / 100U))
+#define RTOS_TEST_MAX              (RTOS_TEST_EXPECTED + (RTOS_TEST_EXPECTED * RTOS_TEST_TOLERANCE_PCT / 100U))
 
 static volatile uint32_t s_count[2];
 static volatile bool s_stop;
@@ -25,7 +31,7 @@ static void rtos_test_task(void *param)
     while (!s_stop)
     {
         (*count)++;
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(RTOS_TEST_PERIOD_MS));
     }
     vTaskDelete(NULL);
 }
@@ -52,7 +58,15 @@ test_result_t test_rtos(void)
 
     PRINTF("task1 count : %u\r\n", s_count[0]);
     PRINTF("task2 count : %u\r\n", s_count[1]);
-    PRINTF("free heap   : %u bytes\r\n", (uint32_t)xPortGetFreeHeapSize());
+    PRINTF("expected    : %u ~ %u\r\n", RTOS_TEST_MIN, RTOS_TEST_MAX);
+    PRINTF("free heap   : %u / %u bytes\r\n", (uint32_t)xPortGetFreeHeapSize(), (uint32_t)configTOTAL_HEAP_SIZE);
 
-    return ((s_count[0] > 0U) && (s_count[1] > 0U)) ? TEST_PASS : TEST_FAIL;
+    for (uint32_t i = 0; i < 2U; i++)
+    {
+        if ((s_count[i] < RTOS_TEST_MIN) || (s_count[i] > RTOS_TEST_MAX))
+        {
+            return TEST_FAIL;
+        }
+    }
+    return TEST_PASS;
 }

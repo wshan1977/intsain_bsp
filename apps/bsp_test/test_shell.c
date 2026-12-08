@@ -2,9 +2,10 @@
  * L-100 BSP test shell
  *
  * Reads a line from the debug console and runs the matching test_xxx().
- * Commands: help, all, <test name>
+ * Commands: help, all, <test name>, <checklist no>
  */
 
+#include <stdbool.h>
 #include <string.h>
 
 #include "FreeRTOS.h"
@@ -81,7 +82,7 @@ static test_result_t run_item(const test_item_t *item)
 
 static void print_help(void)
 {
-    PRINTF("\r\nCommands: help | all | <test name>\r\n");
+    PRINTF("\r\nCommands: help | all | <test name> | <no>\r\n");
     for (uint32_t i = 0; i < TEST_COUNT; i++)
     {
         PRINTF("  %u\t%s\t%s%s\r\n", s_tests[i].no, s_tests[i].name, s_tests[i].desc,
@@ -111,6 +112,24 @@ static void run_all(void)
     PRINTF("\r\nSummary: PASS %u, FAIL %u, N/A %u\r\n", pass, fail, na);
 }
 
+/* Decimal checklist number ("1".."999"); false if line is not all digits */
+static bool parse_number(const char *line, uint32_t *no)
+{
+    uint32_t v = 0;
+    uint32_t n = 0;
+
+    for (; line[n] != '\0'; n++)
+    {
+        if ((line[n] < '0') || (line[n] > '9') || (n >= 3U))
+        {
+            return false;
+        }
+        v = (v * 10U) + (uint32_t)(line[n] - '0');
+    }
+    *no = v;
+    return (n > 0U);
+}
+
 static void execute(const char *line)
 {
     if (line[0] == '\0')
@@ -127,9 +146,12 @@ static void execute(const char *line)
         run_all();
         return;
     }
+    uint32_t no;
+    bool is_no = parse_number(line, &no);
+
     for (uint32_t i = 0; i < TEST_COUNT; i++)
     {
-        if (strcmp(line, s_tests[i].name) == 0)
+        if ((is_no && (s_tests[i].no == no)) || (strcmp(line, s_tests[i].name) == 0))
         {
             (void)run_item(&s_tests[i]);
             return;
@@ -141,12 +163,19 @@ static void execute(const char *line)
 /* Blocking line input with backspace handling */
 static void read_line(char *buf, uint32_t size)
 {
+    static int s_prev_ch; /* CR+LF terminals: the LF after a CR arrives at the start of the next call */
     uint32_t len = 0;
 
     for (;;)
     {
         int ch = GETCHAR();
+        int prev = s_prev_ch;
 
+        s_prev_ch = ch;
+        if ((ch == '\n') && (prev == '\r'))
+        {
+            continue;
+        }
         if ((ch == '\r') || (ch == '\n'))
         {
             PRINTF("\r\n");

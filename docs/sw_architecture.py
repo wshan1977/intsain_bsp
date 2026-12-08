@@ -33,7 +33,7 @@ ax.text(X0 + W / 2, 107.5, "MIMXRT798S  cm33_core0", ha="center", fontsize=14, w
 
 y = 93; h = 11
 layer_label(y, h, "응용", C_APP)
-box(X0, y, 74, h, "고객 응용 SW (인트세인)", "DERS · 폐루프 제어 · EMR 연동 · GUI · 알람 정책 — FreeRTOS 태스크", C_APP)
+box(X0, y, 74, h, "고객 응용 SW (L100)", "DERS · 폐루프 제어 · EMR 연동 · GUI · 알람 정책 — FreeRTOS 태스크", C_APP)
 box(X0 + 77, y, 35, h, "BSP 시험 앱 (apps/)", "bsp_test · app_template\nhello_world", C_OURS, fs=10)
 
 y = 78; h = 11
@@ -82,7 +82,7 @@ box(X0 + 58, 3.5, 54, 7, "common/  (두 MCU 공용)", "MCU간 SPI 프레임 정�
 # ---------------- STM32G474 (right) ----------------
 GX, GW = 155, 37
 ax.text(GX + GW / 2, 107.5, "STM32G474  (독립 감시)", ha="center", fontsize=14, weight="bold", color="#1b7a4a")
-box(GX, 93, GW, 11, "감시 응용 (인트세인)", "하트비트 · 모터 감시\n폐색·기포 판단 · 종료", C_APP, fs=10.5, sfs=8)
+box(GX, 93, GW, 11, "감시 응용 (L100)", "하트비트 · 모터 감시\n폐색·기포 판단 · 종료", C_APP, fs=10.5, sfs=8)
 box(GX, 78, GW, 11, "(미들웨어 없음)", "베어메탈 또는 경량 RTOS", C_SDK, fs=10, sfs=8, bold=False)
 box(GX, 55, GW, 20, "감시 BSP", "(supervisor_g474/bsp)\n\nadc · dac · spi_link\nuart_rx(2ch) · fram\ngpio · wdt · shutdown", C_OURS, fs=11, sfs=8.4)
 box(GX, 42, GW, 10, "검수 시험", "supervisor_g474/tests\n검수표 28~38", C_OURS, fs=10, sfs=8)
