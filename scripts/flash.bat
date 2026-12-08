@@ -1,0 +1,102 @@
+@echo off
+rem ---------------------------------------------------------------------------
+rem  L-100 BSP: build + flash + boot (MIMXRT798S cm33_core0, J-Link)
+rem
+rem  Usage : scripts\flash.bat [app] [preset] [nobuild]
+rem          app     folder under apps\        (default: bsp_test)
+rem          preset  build folder / preset     (default: debug)
+rem          nobuild skip the build, flash the existing .bin
+rem  Example: scripts\flash.bat
+rem           scripts\flash.bat hello_world
+rem           scripts\flash.bat bsp_test debug nobuild
+rem
+rem  Steps : 1. stop a leftover J-Link GDB server (it holds the core halted)
+rem          2. cmake --build apps\<app>\<preset>   (folder must be configured once in VS Code)
+rem          3. J-Link: load .bin to flash 0x28000000 + verify
+rem          4. J-Link: plain Cortex-M33 SYSRESETREQ reset -> boot ROM starts the new image
+rem             (J-Link V10 RT700 reset leaves the core in ROM, so it is not used)
+rem
+rem  J-Link : set JLINK_EXE to override (default: SEGGER JLink_V866)
+rem ---------------------------------------------------------------------------
+setlocal EnableExtensions
+
+set "APP=%~1"
+if "%APP%"=="" set "APP=bsp_test"
+set "PRESET=%~2"
+if "%PRESET%"=="" set "PRESET=debug"
+set "NOBUILD=%~3"
+
+set "ROOT=%~dp0.."
+for %%I in ("%ROOT%") do set "ROOT=%%~fI"
+set "OUTDIR=%ROOT%\apps\%APP%\%PRESET%"
+
+if "%JLINK_EXE%"=="" set "JLINK_EXE=C:\Program Files\SEGGER\JLink_V866\JLink.exe"
+if not exist "%JLINK_EXE%" (
+    echo [ERROR] J-Link not found: %JLINK_EXE%
+    echo         set JLINK_EXE=^<path to JLink.exe^>
+    exit /b 1
+)
+
+rem --- 1. leftover debug session --------------------------------------------
+taskkill /f /im JLinkGDBServerCL.exe >nul 2>&1 && echo [INFO] stopped JLinkGDBServerCL
+taskkill /f /im JLinkGDBServer.exe   >nul 2>&1 && echo [INFO] stopped JLinkGDBServer
+
+rem --- 2. build ---------------------------------------------------------------
+if /i not "%NOBUILD%"=="nobuild" (
+    if not exist "%OUTDIR%\build.ninja" (
+        echo [ERROR] %OUTDIR% is not configured. Build once in VS Code with preset "%PRESET%".
+        exit /b 1
+    )
+    echo === build %APP% [%PRESET%]
+    cmake --build "%OUTDIR%"
+    if errorlevel 1 (
+        echo [ERROR] build failed
+        exit /b 1
+    )
+)
+
+rem --- find the newest .bin ---------------------------------------------------
+set "BIN="
+for /f "delims=" %%F in ('dir /b /o-d "%OUTDIR%\*.bin" 2^>nul') do if not defined BIN set "BIN=%OUTDIR%\%%F"
+if not defined BIN (
+    echo [ERROR] no .bin in %OUTDIR%
+    exit /b 1
+)
+set "BIN_FWD=%BIN:\=/%"
+
+rem --- 3. flash + verify ------------------------------------------------------
+set "FLASH_JL=%TEMP%\l100_flash.jlink"
+set "BOOT_JL=%TEMP%\l100_boot.jlink"
+(
+    echo ExitOnError 1
+    echo r
+    echo loadfile %BIN_FWD% 0x28000000
+    echo verifybin %BIN_FWD% 0x28000000
+    echo qc
+) > "%FLASH_JL%"
+(
+    echo ExitOnError 1
+    echo RSetType 0
+    echo rnh
+    echo qc
+) > "%BOOT_JL%"
+
+echo === flash %BIN%
+"%JLINK_EXE%" -NoGui 1 -AutoConnect 1 -Device MIMXRT798S_M33_0 -If SWD -Speed 4000 -CommandFile "%FLASH_JL%"
+if errorlevel 1 (
+    echo [ERROR] flash/verify failed
+    exit /b 1
+)
+
+rem --- 4. plain reset -> boot -------------------------------------------------
+echo === boot (SYSRESETREQ)
+"%JLINK_EXE%" -NoGui 1 -AutoConnect 1 -Device Cortex-M33 -If SWD -Speed 4000 -CommandFile "%BOOT_JL%"
+if errorlevel 1 (
+    echo [WARN] reset failed: press the board RESET button
+    exit /b 1
+)
+
+echo.
+echo [OK] %APP% flashed and started. Boot banner is on the debug console (COM30, 115200).
+endlocal
+exit /b 0
