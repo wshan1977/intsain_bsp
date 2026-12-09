@@ -23,6 +23,10 @@ void test_shell_task(void *param);
 /* true while "all" runs: tests skip steps that reset the board */
 bool test_shell_running_all(void);
 
+/* Blocking console line input for tests (operator input); mask: echo '*' */
+#include <stdint.h>
+void test_shell_read_line(char *buf, uint32_t size, bool mask);
+
 /* Test items (tests/test_xxx.c) */
 test_result_t test_boot(void);
 test_result_t test_wdt(void);
@@ -38,6 +42,10 @@ test_result_t test_pwm(void);
 test_result_t test_rtc(void);
 test_result_t test_usb(void);
 test_result_t test_wifi_sdio(void);
+test_result_t test_wifi_basic(void);
+
+/* true once test_wifi_basic started the Wi-Fi driver (it then owns uSDHC1 until reset) */
+bool test_wifi_basic_active(void);
 
 /* Called once at boot: prints reset cause and the result of a watchdog reset started by test_wdt */
 void test_wdt_check_reset(void);

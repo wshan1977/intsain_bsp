@@ -45,3 +45,12 @@ if(CONFIG_MCUX_COMPONENT_middleware.sdmmc.usdhc.template)
                 sdmmc_config.h
     )
 endif()
+
+# Wi-Fi/BT module board config (M.2 slot pins, power/reset, uSDHC1), only for apps using the NXP Wi-Fi driver
+if(CONFIG_MCUX_COMPONENT_middleware.wifi)
+    mcux_add_source(
+        BASE_PATH ${BSP_BOARD_DIR}
+        SOURCES wifi_bt_config.c
+                wifi_bt_config.h
+    )
+endif()

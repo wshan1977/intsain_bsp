@@ -213,6 +213,12 @@ test_result_t test_wifi_sdio(void)
     bool ok = true, vendor_ok;
     TickType_t t0;
 
+    if (test_wifi_basic_active())
+    {
+        PRINTF("uSDHC1          : in use by the Wi-Fi driver (test 25 ran), reset the board to run 24\r\n");
+        return TEST_FAIL;
+    }
+
     BOARD_InitAHBSC(); /* bus masters (uSDHC ADMA) access to RAM, as SDK wifi examples */
     wifi_pins_init();
     wifi_sdio_config();

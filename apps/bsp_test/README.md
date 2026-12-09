@@ -28,6 +28,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | 19 | `test_rtc` | OSC32K 동작, 시각 설정/읽기, 2026-12-31 23:59:58 → 3 s 후 2027-01-01 00:00:01 (연/월/일 넘김), 2 s 후 알람 발생 |
 | 21 | `test_usb` | USB0(EHCI0 + HS PHY)를 HID 마우스 장치로 기동 → PC에 연결 후 15 s 내 버스 리셋·디스크립터 읽기·SET_CONFIGURATION(인식 완료) 확인, HS/FS 속도 표시. 리포트 미전송(커서 안 움직임), 재실행 시 detach/attach로 재인식 |
 | 24 | `test_wifi_sdio` | EVK M.2 슬롯 + EVK-MAYA-W2(IW612, M.2 어댑터 플랫 케이블 J2·J3 모두 연결), EVK J45 외부 전원·J2 1-2·SW4 ON: M2_PWREN/WL_RST로 모듈 전원 → uSDHC1 SDIO 카드 init(CMD5/3/7, CIS) → 4-bit·DDR50 50 MHz, CCCR 0x07 = 4-bit, 제조사 ID NXP(0x0471), CIS 64 B를 CMD53(4 B 단위) vs CMD52 비교 일치. Wi-Fi 펌웨어 불필요, 종료 시 모듈 전원 off |
+| 25 | `test_wifi_basic` | EVK-MAYA-W2(MAYA-W276, IW612), NXP Wi-Fi 드라이버 + lwIP + WPL: 첫 실행 시 Wi-Fi 펌웨어(sd_w61x.bin.se 720 KB, NOR 0x28200000에서 XIP로 읽음) 다운로드·드라이버 시작, 스캔 AP 1개 이상, 콘솔에서 SSID/비밀번호 입력(Enter = 지난 값) → 접속 + DHCP IPv4 획득 후 접속 해제. `all`에서는 접속 생략. 실행 후에는 드라이버가 uSDHC1을 계속 사용(24는 리셋 후 실행) |
 | 그 외 | — | 테이블에 등록만 됨 (N/A) |
 
 새 항목 추가: `tests/test_xxx.c` 작성 → `test_shell.h`에 선언 → `test_shell.c` 테이블의 NULL을 함수로 교체 → `CMakeLists.txt` SOURCES에 추가.

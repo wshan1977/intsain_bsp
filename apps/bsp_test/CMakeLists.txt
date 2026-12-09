@@ -37,11 +37,30 @@ mcux_add_source(
             tests/test_rtc.c
             tests/test_usb.c
             tests/test_wifi_sdio.c
+            tests/test_wifi_basic.c
+            wifi/wifi_config.h
+            wifi/lwipopts.h
+            wifi/lwippools.h
             tests/usb/usb_device_descriptor.c
             tests/usb/usb_device_descriptor.h
 )
 
-mcux_add_include(INCLUDES . tests tests/usb)
+mcux_add_include(INCLUDES . tests tests/usb wifi)
+
+# RAM linked image + Wi-Fi module firmware XIP region in NOR (boards/${board}/linker)
+mcux_remove_armgcc_linker_script(
+    BASE_PATH ${SdkRootDirPath}
+    TARGETS debug release
+    LINKER ${device_root}/${soc_portfolio}/${soc_series}/${device}/gcc/${CONFIG_MCUX_TOOLCHAIN_LINKER_DEVICE_PREFIX}_ram.ld
+)
+mcux_add_armgcc_linker_script(
+    BASE_PATH ${BSP_ROOT}
+    TARGETS debug release
+    LINKER boards/${board}/linker/${CONFIG_MCUX_TOOLCHAIN_LINKER_DEVICE_PREFIX}_ram.ld
+)
+
+# Wi-Fi stack (test_wifi_basic): drivers do cache maintenance on cacheable buffers (as SDK wifi examples)
+mcux_add_macro(CC "-DFSL_SDK_ENABLE_DRIVER_CACHE_CONTROL=1")
 
 # USB device stack (test_usb): FreeRTOS OSA, buffers in cacheable RAM (stack does cache maintenance)
 mcux_add_macro(CC "-DUSB_STACK_FREERTOS -DUSB_DEVICE_CONFIG_BUFFER_PROPERTY_CACHEABLE=1")

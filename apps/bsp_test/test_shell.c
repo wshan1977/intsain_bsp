@@ -50,7 +50,7 @@ static const test_item_t s_tests[] = {
     {22, "test_external_io", NULL, "IrDA / Mini-DIN"},
     {23, "test_motor_en", NULL, "Motor Power EN"},
     {24, "test_wifi_sdio", test_wifi_sdio, "Wi-Fi SDIO 4-bit"},
-    {25, "test_wifi_basic", NULL, "Wi-Fi Firmware / AP"},
+    {25, "test_wifi_basic", test_wifi_basic, "Wi-Fi Firmware / AP"},
     {26, "test_ble_hci", NULL, "BLE UART / HCI"},
     {27, "test_wifi_antcfg", NULL, "Wi-Fi diversity config"},
 };
@@ -169,8 +169,8 @@ static void execute(const char *line)
     PRINTF("unknown command: %s (type help)\r\n", line);
 }
 
-/* Blocking line input with backspace handling */
-static void read_line(char *buf, uint32_t size)
+/* Blocking line input with backspace handling; mask: echo '*' (passwords) */
+void test_shell_read_line(char *buf, uint32_t size, bool mask)
 {
     static int s_prev_ch; /* CR+LF terminals: the LF after a CR arrives at the start of the next call */
     uint32_t len = 0;
@@ -202,7 +202,7 @@ static void read_line(char *buf, uint32_t size)
         if ((ch >= 0x20) && (ch < 0x7F) && (len < (size - 1U)))
         {
             buf[len++] = (char)ch;
-            PUTCHAR(ch);
+            PUTCHAR(mask ? '*' : ch);
         }
     }
     buf[len] = '\0';
@@ -218,7 +218,7 @@ void test_shell_task(void *param)
     for (;;)
     {
         PRINTF("\r\nbsp> ");
-        read_line(line, sizeof(line));
+        test_shell_read_line(line, sizeof(line), false);
         execute(line);
     }
 }
