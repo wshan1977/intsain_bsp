@@ -12,5 +12,5 @@
         "d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00"
     ],
     "git.autoRepositoryDetection": "openEditors",
-    "cmake.sourceDirectory": "D:/project/179_instain_bsp/source/apps/hello_world"
+    "cmake.sourceDirectory": "D:/project/179_instain_bsp/source/apps/bsp_test"
 }

@@ -11,7 +11,7 @@ source/
 ├─ boards/            보드 의존부 (mimxrt700evk, l100)
 ├─ bsp/               보드 독립 BSP 라이브러리 (include, core, storage, display, hmi, comm, io, wireless)
 ├─ config/            FreeRTOS / lwIP / mbedTLS / Wi-Fi 설정
-├─ apps/              시험·예제 앱 (hello_world, bsp_test, bsp_test_core1, app_template)
+├─ apps/              시험·예제 앱 (bsp_test, bsp_test_core1, app_template)
 ├─ supervisor_g474/   STM32G474 독립 감시 MCU BSP
 ├─ common/            두 MCU 공용 정의 (MCU간 프레임, CRC)
 ├─ scripts/           빌드/플래시 스크립트

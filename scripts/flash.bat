@@ -7,7 +7,7 @@ rem          app     folder under apps\        (default: bsp_test)
 rem          preset  build folder / preset     (default: debug)
 rem          nobuild skip the build, flash the existing .bin
 rem  Example: scripts\flash.bat
-rem           scripts\flash.bat hello_world
+rem           scripts\flash.bat bsp_test release
 rem           scripts\flash.bat bsp_test debug nobuild
 rem
 rem  Steps : 1. stop a leftover J-Link GDB server (it holds the core halted)

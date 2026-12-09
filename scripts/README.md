@@ -6,7 +6,7 @@
 ```
 scripts\flash.bat [app] [preset] [nobuild]
 scripts\flash.bat                          # bsp_test, debug
-scripts\flash.bat hello_world
+scripts\flash.bat bsp_test release   # release 프리셋
 scripts\flash.bat bsp_test debug nobuild   # 빌드 없이 기존 .bin 만
 ```
 
