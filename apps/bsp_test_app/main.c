@@ -18,9 +18,16 @@
 
 #define SHELL_TASK_STACK_WORDS (1024U)
 
+/* BSP log lines (warnings and errors) to the debug console */
+static void app_bsp_log(bsp_log_level_t level, const char *module, const char *msg)
+{
+    PRINTF("  [bsp %s %s] %s\r\n", module, (level == BSP_LOG_ERROR) ? "ERROR" : "WARN", msg);
+}
+
 int main(void)
 {
     (void)bsp_init();   /* board hardware (clocks, MPU, console) */
+    bsp_set_log_hook(app_bsp_log, BSP_LOG_WARN);
 
     PRINTF("\r\n==== %s | BSP %d.%d.%d (%s, %s) ====\r\n", APP_NAME, BSP_VERSION_MAJOR, BSP_VERSION_COMMIT,
            BSP_BUILD_NUMBER, BSP_COMMIT_ID, BSP_BUILD_TIME);

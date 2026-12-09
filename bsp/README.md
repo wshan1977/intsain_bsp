@@ -9,4 +9,6 @@ SDK 미들웨어(wifi_nxp, sdmmc, USB, lwIP, mbedTLS, littlefs)와 fsl_* 드라�
 - internal/ : bsp/ · boards/ 내부용 (bsp_board.h 보드 표 인터페이스, bsp_log.h)
 - 설정값: config/bsp_config.h
 
-구현 현황: core(bsp_init, 버전, 로그 훅), io/gpio
+구현 현황: core(bsp_init, 리셋 원인, 버전, 로그 훅, wdt, rtc), io/gpio
+
+BSP가 쓰는 SDK 드라이버는 bsp/prj.conf에 둔다 (앱 CMakeLists.txt의 CONF_FILE 목록에 추가).

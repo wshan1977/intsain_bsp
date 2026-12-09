@@ -18,4 +18,9 @@
 #define BSP_CONFIG_GPIO_IRQ_PRIORITY 3U
 #endif
 
+/* NVIC priority of the RTC alarm interrupt (same rule as the GPIO priority) */
+#ifndef BSP_CONFIG_RTC_IRQ_PRIORITY
+#define BSP_CONFIG_RTC_IRQ_PRIORITY 3U
+#endif
+
 #endif /* BSP_CONFIG_H_ */

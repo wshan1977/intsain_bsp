@@ -7,7 +7,8 @@ cmake_minimum_required(VERSION 3.22.0)
 # BSP root (source/) and shared board files: boards/${board}
 cmake_path(SET BSP_ROOT NORMALIZE ${CMAKE_CURRENT_LIST_DIR}/../..)
 cmake_path(APPEND app_conf_file ${CMAKE_CURRENT_LIST_DIR} prj.conf)
-set(CONF_FILE ${BSP_ROOT}/boards/${board}/${core_id}/prj.conf ${app_conf_file} ${CONF_FILE})
+# Kconfig: board, then SDK drivers the BSP needs (bsp/prj.conf), then this app
+set(CONF_FILE ${BSP_ROOT}/boards/${board}/${core_id}/prj.conf ${BSP_ROOT}/bsp/prj.conf ${app_conf_file} ${CONF_FILE})
 include(${SdkRootDirPath}/cmake/extension/mcux.cmake)
 
 project(l100_bsp_test_app LANGUAGES C CXX ASM PROJECT_BOARD_PORT_PATH ${board_root}/${board}/freertos_examples/freertos_hello)

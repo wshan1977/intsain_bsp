@@ -13,9 +13,13 @@ mcux_add_source(
     SOURCES include/bsp.h
             include/bsp_common.h
             include/bsp_gpio.h
+            include/bsp_rtc.h
+            include/bsp_wdt.h
             internal/bsp_board.h
             internal/bsp_log.h
             core/bsp_core.c
+            core/bsp_rtc.c
+            core/bsp_wdt.c
             io/bsp_gpio.c
 )
 
