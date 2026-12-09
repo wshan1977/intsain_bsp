@@ -1,7 +1,7 @@
 /*
  * Checklist 4: RT798 Dual Core (cm33_core0 starts cm33_core1, both run their own code)
  *
- *   1. The core1 image (apps/bsp_test_core1, embedded in this firmware) is copied to
+ *   1. The core1 image (apps/bsp_test_app/core1, embedded in this firmware) is copied to
  *      0x20600000 and core1 is booted from there (VTOR, clock, reset, CPU_WAIT).
  *   2. Core1 must report it runs within 500 ms: magic, its VTOR (= its own image) and clock.
  *   3. Core1 heartbeat must keep counting while core0 runs other FreeRTOS work (100 ms).

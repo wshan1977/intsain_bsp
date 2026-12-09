@@ -4,7 +4,7 @@
 			"path": "../../.."
 		},
 		{
-			"name": "l100_bsp_test",
+			"name": "l100_bsp_test_app",
 			"path": ".."
 		}
 	],

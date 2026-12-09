@@ -4,8 +4,8 @@
 			"path": "."
 		},
 		{
-			"name": "l100_bsp_test",
-			"path": "apps/bsp_test"
+			"name": "l100_bsp_test_app",
+			"path": "apps/bsp_test_app"
 		}
 	],
 	"settings": {

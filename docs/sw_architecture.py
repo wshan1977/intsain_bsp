@@ -48,7 +48,7 @@ ax.text((L0 + L1) / 2, 142.5, "MIMXRT798S  cm33_core0", ha="center", fontsize=11
 # application / OS
 rect(L0, 106, L1, 139, BAND_APP, ec="#5f7f9f")
 rect(7, 121, 101, 137.5, "white")
-wbox(9, 126.5, 40, 135.5, "BSP 시험 앱\n(apps/bsp_test)", fs=8)
+wbox(9, 126.5, 40, 135.5, "BSP 시험 앱\n(apps/bsp_test_app)", fs=8)
 wbox(43, 126.5, 99, 135.5, "고객 응용 SW\nDERS · 폐루프 제어 · EMR 연동 · GUI · 알람", fs=8)
 ax.text(9, 123.3, "응용", fontsize=9, weight="bold", va="center")
 wbox(7, 110, 62, 118, "FreeRTOS\nkernel · heap_4 · 태스크 · 큐 · 세마포어 · 타이머", fs=7.8)

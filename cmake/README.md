@@ -19,4 +19,4 @@ bsp_add_build_info(${MCUX_SDK_PROJECT_NAME})
 빌드마다 `<빌드폴더>/generated/bsp_build_info.h`가 생성되고, 코드에서는 `#include "bsp_version.h"`로
 `BSP_VERSION_MAJOR`, `BSP_VERSION_COMMIT`, `BSP_BUILD_NUMBER`, `BSP_COMMIT_ID`, `BSP_BUILD_TIME`을 쓴다.
 
-커밋 메시지 제목에는 그 커밋의 BSP 버전 `vX.Y`를 붙인다 (예: `v0.3: bsp_test: add test_rtc`).
+커밋 메시지 제목에는 그 커밋의 BSP 버전 `vX.Y`를 붙인다 (예: `v0.3: bsp_test_app: add test_rtc`).

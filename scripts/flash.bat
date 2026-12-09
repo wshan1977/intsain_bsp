@@ -3,12 +3,12 @@ rem ---------------------------------------------------------------------------
 rem  L-100 BSP: build + flash + boot (MIMXRT798S cm33_core0, J-Link)
 rem
 rem  Usage : scripts\flash.bat [app] [preset] [nobuild]
-rem          app     folder under apps\        (default: bsp_test)
+rem          app     folder under apps\        (default: bsp_test_app)
 rem          preset  build folder / preset     (default: debug)
 rem          nobuild skip the build, flash the existing .bin
 rem  Example: scripts\flash.bat
-rem           scripts\flash.bat bsp_test release
-rem           scripts\flash.bat bsp_test debug nobuild
+rem           scripts\flash.bat bsp_test_app release
+rem           scripts\flash.bat bsp_test_app debug nobuild
 rem
 rem  Steps : 1. stop a leftover J-Link GDB server (it holds the core halted)
 rem          2. cmake --build apps\<app>\<preset>   (folder must be configured once in VS Code)
@@ -21,7 +21,7 @@ rem ---------------------------------------------------------------------------
 setlocal EnableExtensions
 
 set "APP=%~1"
-if "%APP%"=="" set "APP=bsp_test"
+if "%APP%"=="" set "APP=bsp_test_app"
 set "PRESET=%~2"
 if "%PRESET%"=="" set "PRESET=debug"
 set "NOBUILD=%~3"

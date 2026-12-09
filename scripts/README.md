@@ -5,9 +5,9 @@
 
 ```
 scripts\flash.bat [app] [preset] [nobuild]
-scripts\flash.bat                          # bsp_test, debug
-scripts\flash.bat bsp_test release   # release 프리셋
-scripts\flash.bat bsp_test debug nobuild   # 빌드 없이 기존 .bin 만
+scripts\flash.bat                          # bsp_test_app, debug
+scripts\flash.bat bsp_test_app release   # release 프리셋
+scripts\flash.bat bsp_test_app debug nobuild   # 빌드 없이 기존 .bin 만
 ```
 
 1. 남아 있는 JLinkGDBServerCL 종료 (디버그 세션이 코어를 잡고 있으면 부팅 안 됨)

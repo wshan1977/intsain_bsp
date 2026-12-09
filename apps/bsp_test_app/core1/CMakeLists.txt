@@ -1,7 +1,7 @@
 # L-100 BSP test firmware, cm33_core1 image (bare metal)
 #
-# Output core1_image.bin is embedded into bsp_test (cm33_core0) and booted by test_dualcore().
-# Normally built automatically by apps/bsp_test/CMakeLists.txt; it can also be built alone
+# Output core1_image.bin is embedded into bsp_test_app (cm33_core0) and booted by test_dualcore().
+# Normally built automatically by apps/bsp_test_app/CMakeLists.txt; it can also be built alone
 # with the presets of this folder (core_id cm33_core1, RAM linked at 0x20600000).
 
 cmake_minimum_required(VERSION 3.22.0)
@@ -15,9 +15,9 @@ include(${SdkRootDirPath}/CMakeLists.txt)
 
 mcux_add_source(
     SOURCES main.c
-            ../bsp_test/tests/dualcore_mailbox.h
+            ../tests/dualcore_mailbox.h
 )
 
-mcux_add_include(INCLUDES ../bsp_test/tests)
+mcux_add_include(INCLUDES ../tests)
 
 mcux_convert_binary(BINARY ${APPLICATION_BINARY_DIR}/core1_image.bin)

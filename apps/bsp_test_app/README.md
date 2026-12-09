@@ -1,4 +1,4 @@
-# bsp_test
+# bsp_test_app
 
 L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 디버그 콘솔(115200 bps)의 쉘에서 검수표(`L100_BSP_Checklist.xlsx` 통합 검수표) 항목을 실행한다.
@@ -16,7 +16,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 |---|---|---|
 | 1 | `test_boot` | SystemCoreClock = BOARD_BOOTCLOCKRUN_CORE_CLOCK(250 MHz) 확인 |
 | 3 | `test_wdt` | WWDT0: 카운트다운, 100 ms 피드로 2 s 유지, 1.5 s 무피드 시 타임아웃 검출 → 단독 실행 시 실제 WWDT 리셋 후 부팅 로그에서 `[PASS]` (`all`에서는 리셋 단계 생략) |
-| 4 | `test_dualcore` | apps/bsp_test_core1 이미지(빌드 시 자동 빌드·내장)를 0x20600000에 복사해 Core1 기동 → 500 ms 내 메일박스(0x203FFF00) 응답·VTOR 확인, Core0 FreeRTOS 동작 중 Core1 heartbeat 증가, 두 코어 동시 계산(xorshift 200만 회) 결과 일치 |
+| 4 | `test_dualcore` | core1/ 이미지(빌드 시 자동 빌드·내장)를 0x20600000에 복사해 Core1 기동 → 500 ms 내 메일박스(0x203FFF00) 응답·VTOR 확인, Core0 FreeRTOS 동작 중 Core1 heartbeat 증가, 두 코어 동시 계산(xorshift 200만 회) 결과 일치 |
 | 5 | `test_rtos` | 태스크 2개(10 ms 주기) 1초 실행, 두 카운트 모두 100 ± 10% 확인 (Tick 정확도 포함) |
 | 6 | `test_nor_boot` | 부트 ROM 결과(SYSCON0 ELS_BOOT_STATE0) 부팅 소스 = XSPI0 NOR·부팅 핀 표시, FCB "FCFB"(0x28000000)·이미지 헤더(0x28004000, 로드 주소 0x80000) 확인, RAM 실행 코드 = NOR 이미지 워드 단위 일치. 부팅 배너에도 boot source 표시 |
 | 7 | `test_nor` | XSPI0 Octal NOR(MX25UW51345G): OPI DDR Flash ID 제조사 0xC2, 마지막 4 KB 섹터 erase → 0xFF, 4 KB program(매 실행 다른 패턴) → AHB 읽기 일치, 정리 erase, 앞 64 KB 부트 영역 체크섬 불변 |

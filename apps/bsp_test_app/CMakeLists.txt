@@ -10,7 +10,7 @@ cmake_path(APPEND app_conf_file ${CMAKE_CURRENT_LIST_DIR} prj.conf)
 set(CONF_FILE ${BSP_ROOT}/boards/${board}/${core_id}/prj.conf ${app_conf_file} ${CONF_FILE})
 include(${SdkRootDirPath}/cmake/extension/mcux.cmake)
 
-project(l100_bsp_test LANGUAGES C CXX ASM PROJECT_BOARD_PORT_PATH ${board_root}/${board}/freertos_examples/freertos_hello)
+project(l100_bsp_test_app LANGUAGES C CXX ASM PROJECT_BOARD_PORT_PATH ${board_root}/${board}/freertos_examples/freertos_hello)
 
 include(${SdkRootDirPath}/CMakeLists.txt)
 
@@ -68,28 +68,28 @@ mcux_add_macro(CC "-DFSL_SDK_ENABLE_DRIVER_CACHE_CONTROL=1")
 # USB device stack (test_usb): FreeRTOS OSA, buffers in cacheable RAM (stack does cache maintenance)
 mcux_add_macro(CC "-DUSB_STACK_FREERTOS -DUSB_DEVICE_CONFIG_BUFFER_PROPERTY_CACHEABLE=1")
 
-# cm33_core1 image for test_dualcore (apps/bsp_test_core1), built before this app and embedded
+# cm33_core1 image for test_dualcore (core1/), built before this app and embedded
 # by tests/core1_image.S. Core1 always uses its RAM linked debug/release preset.
 if(CMAKE_BUILD_TYPE MATCHES "release")
     set(CORE1_PRESET release)
 else()
     set(CORE1_PRESET debug)
 endif()
-set(CORE1_DIR ${BSP_ROOT}/apps/bsp_test_core1)
+set(CORE1_DIR ${CMAKE_CURRENT_LIST_DIR}/core1)
 set(CORE1_BUILD_DIR ${CORE1_DIR}/${CORE1_PRESET})
 set(CORE1_BIN ${CORE1_BUILD_DIR}/core1_image.bin)
 if(NOT EXISTS ${CORE1_BUILD_DIR}/build.ninja)
-    message(STATUS "Configuring bsp_test_core1 (preset ${CORE1_PRESET})")
+    message(STATUS "Configuring bsp_test_app core1 (preset ${CORE1_PRESET})")
     execute_process(COMMAND ${CMAKE_COMMAND} --preset ${CORE1_PRESET}
                     WORKING_DIRECTORY ${CORE1_DIR} RESULT_VARIABLE core1_cfg_result)
     if(NOT core1_cfg_result EQUAL 0)
-        message(FATAL_ERROR "bsp_test_core1 configure failed")
+        message(FATAL_ERROR "bsp_test_app core1 configure failed")
     endif()
 endif()
 add_custom_target(${MCUX_SDK_PROJECT_NAME}_core1 ALL
     COMMAND ${CMAKE_COMMAND} --build ${CORE1_BUILD_DIR}
     BYPRODUCTS ${CORE1_BIN}
-    COMMENT "Building bsp_test_core1 (cm33_core1 image)"
+    COMMENT "Building bsp_test_app core1 (cm33_core1 image)"
     USES_TERMINAL)
 add_dependencies(${MCUX_SDK_PROJECT_NAME} ${MCUX_SDK_PROJECT_NAME}_core1)
 target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE ${CORE1_BUILD_DIR})

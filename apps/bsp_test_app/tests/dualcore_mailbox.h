@@ -1,5 +1,5 @@
 /*
- * Shared mailbox between cm33_core0 (bsp_test, test_dualcore) and cm33_core1 (bsp_test_core1).
+ * Shared mailbox between cm33_core0 (bsp_test_app, test_dualcore) and cm33_core1 (bsp_test_app/core1).
  *
  * Placed at a fixed address at the top of core0's non-cacheable region (0x20200000..0x203FFFFF,
  * MPU region 1 in BOARD_ConfigMPU), so core0 sees core1's writes without cache maintenance.

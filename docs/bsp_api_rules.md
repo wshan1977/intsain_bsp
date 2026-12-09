@@ -6,7 +6,7 @@
 ## 0. 목적과 전제
 
 - **고객 응용 SW가 쓰는 것은 세 가지뿐이다** (2026-12-09 결정): ① `bsp/include`의 BSP 공개 API,
-  ② FreeRTOS API, ③ LVGL API(GUI를 쓸 때, 옵션). `apps/bsp_test`도 같다.
+  ② FreeRTOS API, ③ LVGL API(GUI를 쓸 때, 옵션). `apps/bsp_test_app`도 같다.
 - FreeRTOS와 LVGL은 감싸지 않고 **"BSP에 포함된 표준 구성요소"**로 정의한다. FreeRTOS는 고객이 태스크를 짜는 데 전체 API가
   필요하고(감싸면 오히려 새로 배워야 함, SAFERTOS 전환에도 원형이 유리), LVGL은 API가 수백 개인 GUI 프레임워크라서다.
   BSP는 LVGL에 화면과 입력을 연결하는 포트만 제공한다.
@@ -22,10 +22,10 @@
 - 제품은 인퓨전 펌프다(개발 사양서). 따라서 이 규칙은 아래 세 가지를 최우선으로 한다.
   1. **예측 가능성**: 모든 대기에는 상한이 있고, 실패는 반드시 코드로 돌아온다.
   2. **격리**: 무선(Wi-Fi/BT) 고장이나 복구 동작이 주입 제어 태스크를 막지 않는다.
-  3. **검증 가능성**: 공개 함수는 모두 bsp_test 항목으로 검증된다.
+  3. **검증 가능성**: 공개 함수는 모두 bsp_test_app 항목으로 검증된다.
 
 ```
-고객 응용 / apps/bsp_test
+고객 응용 / apps/bsp_test_app
         │ FreeRTOS API · LVGL           │ bsp.h 공개 API
 ┌───────▼───────────── OS ─────────┐   │
 │ FreeRTOS  ·  LVGL (옵션)          │   │
@@ -217,7 +217,7 @@ const bsp_board_gpio_t g_bsp_board_gpio[BSP_GPIO_COUNT] = {
   ([common/bsp_version.h](../common/bsp_version.h)).
 - 공개 API가 호환되지 않게 바뀌면 MAJOR를 올린다.
 
-## 13. 검증 (apps/bsp_test)
+## 13. 검증 (apps/bsp_test_app)
 
 - tests는 **공개 API만으로** 검증한다. 공개 함수마다 적어도 하나의 test 항목이 호출한다.
 - API 아래의 하드웨어 상태를 직접 확인해야 하는 항목은 예외로 하고, 파일 맨 위 주석에 이유를 적는다.
@@ -268,8 +268,8 @@ const bsp_board_gpio_t g_bsp_board_gpio[BSP_GPIO_COUNT] = {
 3. **납품 문서에 다음을 포함한다** (IEC 62304가 요구하는 것 중 BSP 범위):
    - **SOUP 목록**: 출처가 외부인 소프트웨어(MCUXpresso SDK 26.09, FreeRTOS, lwIP, mbedTLS, littlefs, LVGL(옵션), NXP Wi-Fi 드라이버,
      Wi-Fi/BT 펌웨어)의 이름, 버전, 용도, 알려진 문제
-   - **추적표**: 검수표 항목 ↔ 공개 API ↔ bsp_test 항목 ↔ 결과
-   - **검수 결과서**: bsp_test 로그(EVK, L-100)
+   - **추적표**: 검수표 항목 ↔ 공개 API ↔ bsp_test_app 항목 ↔ 결과
+   - **검수 결과서**: bsp_test_app 로그(EVK, L-100)
    - **API 가이드, 포팅 가이드** (`docs/`)
 4. **RTOS**: 메인 MCU는 FreeRTOS를 SOUP로 문서화해 쓴다(FreeRTOS는 의료 인증 제품이 아님). 고객이 인증된
    RTOS를 요구하면 SAFERTOS(FreeRTOS와 API가 거의 같은 상용 IEC 62304 대응판, 유료)로 바꾸는 것을 검토한다.
@@ -322,7 +322,7 @@ bsp_status_t bsp_wifi_get_stats(bsp_wifi_stats_t *stats); /* 복구 횟수, 단�
 - 복구는 BSP의 Wi-Fi 태스크(낮은 우선순위)에서만 진행한다. 복구 중 Wi-Fi API는 즉시
   `BSP_ERR_STATE`를 돌려주고 호출자를 기다리게 하지 않는다.
 - 복구 결과에 따라 무엇을 할지(알람, 폐루프 중단, 수동 모드 전환)는 응용이 정한다.
-- 검증: bsp_test에 복구 항목을 추가한다. 고장은 강제로 주입한다(PDn을 Low로 내리기, 전원 차단).
+- 검증: bsp_test_app에 복구 항목을 추가한다. 고장은 강제로 주입한다(PDn을 Low로 내리기, 전원 차단).
   EVK는 M2_PWREN이 부하 스위치 역할을 하므로 3단계까지 EVK에서 시험할 수 있다.
 - 고객과 협의할 것: 이벤트 종류, 기본 시간과 횟수, 수동 복구 요청 필요 여부, `FAILED` 이후 재시도 정책.
 - L-100 회로도에서 확인할 것: 모듈 전원 부하 스위치와 PDn이 각각 별도 GPIO로 제어되는지.

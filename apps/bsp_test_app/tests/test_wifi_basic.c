@@ -24,7 +24,7 @@
 #include "wpl.h"
 #include "test_shell.h"
 
-#define WIFI_LABEL "bsp_test"
+#define WIFI_LABEL "bsp_test_app"
 
 static bool s_started;
 static char s_ssid[WPL_WIFI_SSID_LENGTH + 1];

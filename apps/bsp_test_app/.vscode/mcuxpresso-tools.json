@@ -5,7 +5,7 @@
   "trustZoneType": "none",
   "multicoreType": "none",
   "projectType": "sdk-v2-freestanding",
-  "projectName": "l100_bsp_test",
+  "projectName": "l100_bsp_test_app",
   "sdk": {
     "version": "26.9.0",
     "path": "d:\\project\\179_instain_bsp\\source\\mcuxsdk_26.09.00\\mcuxsdk",
