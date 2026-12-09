@@ -12,6 +12,7 @@
 #include "app.h"
 #include "test_shell.h"
 #include "bsp_version.h"
+#include "bsp.h"
 
 #define APP_NAME "L100 bsp-test-app"
 
@@ -19,7 +20,7 @@
 
 int main(void)
 {
-    BOARD_InitHardware();
+    (void)bsp_init();   /* board hardware (clocks, MPU, console) */
 
     PRINTF("\r\n==== %s | BSP %d.%d.%d (%s, %s) ====\r\n", APP_NAME, BSP_VERSION_MAJOR, BSP_VERSION_COMMIT,
            BSP_BUILD_NUMBER, BSP_COMMIT_ID, BSP_BUILD_TIME);

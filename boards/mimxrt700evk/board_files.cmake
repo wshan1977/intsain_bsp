@@ -14,6 +14,7 @@ mcux_add_source(
     BASE_PATH ${BSP_BOARD_DIR}
     SOURCES board.c
             board.h
+            bsp_board_gpio.c
             FreeRTOSConfigBoard.h
 )
 

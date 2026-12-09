@@ -23,7 +23,7 @@ L-100 BSP 검수 펌웨어 (cm33_core0, FreeRTOS).
 | 8 | `test_psram` | XSPI2 HyperRAM(W958D6NB x16, 32 MB @0x60000000, 500 MHz): CK#/가변 latency 설정 확인, 32 MB 전 영역 (주소^seed) 및 반전 패턴 쓰기→캐시 flush→읽기 일치(속도 표시), 바이트/하프워드 1 KB, IP 명령 1 KB 쓰기/읽기 일치 |
 | 14 | `test_uart` | **미검증** (EVK에서 확인 안 함, 실제 L-100 보드에서 UART/핀 맞춰 확인 예정). EVK용 코드: LPUART4 TX P0_4 → RX P0_3 루프백(JP47/JP49 열고 JP47-1↔JP49-1), 115200/460800/921600 bps 256 B 에코 일치 |
 | 16 | `test_i2c` | LPI2C2(코덱 버스, 100 kHz): 버스 복구·주소 스캔, WM8962(0x1A) ACK + R15 칩 ID 0x6243 확인 / LPI2C15(PMIC 전용 패드): PCA9422(0x61) ACK + DEV_INFO 읽기 |
-| 17 | `test_gpio` | LED_BLUE(P0_17)/LED_GREEN(P0_18) 출력 high/low 3회 + 패드 읽기 일치(LED 깜빡임), SW5(P0_9) 해제 시 high → 10 s 안에 누르면 하강 엣지 인터럽트·low 확인 (작업자 입력 필요) |
+| 17 | `test_gpio` | **BSP API(bsp_gpio.h)로 시험.** API 검사(초기화 전 STATE, 잘못된 ID·입력에 쓰기·NULL → PARAM, 없는 ID MOTOR_EN → NOT_SUPPORTED 허용) + LED_STATUS(EVK: LED_BLUE P0_17) active/inactive 3회 + 읽기 일치(LED 깜빡임) + DOOR_SW(EVK: SW5 P0_9) 해제 시 inactive → 10 s 안에 누르면 TO_ACTIVE 콜백(ISR) 호출·active 확인 (작업자 입력 필요) |
 | 18 | `test_pwm` | CTIMER2(FRO0): 1 s 카운트 = 클럭 주파수 ±2 %, 1 ms 매치 인터럽트 1000 ±2 %회, P0_17(LED_BLUE) 1 kHz PWM duty 10/50/90 %: 주기 매치 500 ±2 %회/0.5 s, 펄스 매치 = 주기 수, MR 레지스터 duty ±1 %, LED 밝기 변화는 육안 (CTIMER 기능 핀은 GPIO로 레벨을 읽을 수 없음) |
 | 19 | `test_rtc` | OSC32K 동작, 시각 설정/읽기, 2026-12-31 23:59:58 → 3 s 후 2027-01-01 00:00:01 (연/월/일 넘김), 2 s 후 알람 발생 |
 | 21 | `test_usb` | USB0(EHCI0 + HS PHY)를 HID 마우스 장치로 기동 → PC에 연결 후 15 s 내 버스 리셋·디스크립터 읽기·SET_CONFIGURATION(인식 완료) 확인, HS/FS 속도 표시. 리포트 미전송(커서 안 움직임), 재실행 시 detach/attach로 재인식 |

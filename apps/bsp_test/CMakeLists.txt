@@ -15,6 +15,7 @@ project(l100_bsp_test LANGUAGES C CXX ASM PROJECT_BOARD_PORT_PATH ${board_root}/
 include(${SdkRootDirPath}/CMakeLists.txt)
 
 include(${BSP_ROOT}/boards/${board}/board_files.cmake)
+include(${BSP_ROOT}/bsp/bsp.cmake)
 
 mcux_add_source(
     SOURCES main.c

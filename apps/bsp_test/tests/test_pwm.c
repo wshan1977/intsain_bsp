@@ -172,6 +172,8 @@ static bool pwm_check_output(void)
     CTIMER_StopTimer(PWM_CTIMER);
     DisableIRQ(CTIMER2_IRQn);
     CTIMER_Deinit(PWM_CTIMER);
+    /* Give P0_17 back to GPIO (bsp_gpio LED_STATUS on the EVK), same pin_mux as boards/.../bsp_board_gpio.c */
+    IOPCTL_PinMuxSet(0U, PWM_PIN, IOPCTL_FUNC0 | IOPCTL_INBUF_EN | IOPCTL_DRIVE_100OHM);
     PRINTF("(expected per step: periods %u +/- %u, pulses = periods)\r\n", PWM_EVENTS, PWM_EVENTS_TOL);
     return ok;
 }
