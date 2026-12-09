@@ -38,6 +38,8 @@ mcux_add_source(
             tests/test_usb.c
             tests/test_wifi_sdio.c
             tests/test_wifi_basic.c
+            tests/test_ble_hci.c
+            tests/test_wifi_antcfg.c
             wifi/wifi_config.h
             wifi/lwipopts.h
             wifi/lwippools.h

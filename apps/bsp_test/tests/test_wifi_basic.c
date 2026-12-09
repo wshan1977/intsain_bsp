@@ -3,9 +3,10 @@
  *
  * MIMXRT700-EVK + u-blox EVK-MAYA-W2 (MAYA-W276, NXP IW612) in the M.2 slot (see test_wifi_sdio.c,
  * boards/mimxrt700evk/wifi_bt_config.c). NXP Wi-Fi driver + lwIP through the EdgeFast WPL API:
- *   1. WPL_Init + WPL_Start: SDIO init, Wi-Fi firmware download (sd_w61x.bin.se, ~720 KB, read in
- *      place from NOR 0x28200000), firmware ready, driver/network stack started. Only on the first run;
- *      the driver then stays up until reset.
+ *   1. WPL_Init + WPL_Start: SDIO init, Wi-Fi/BT combo firmware download (sduart_nw61x.bin.se,
+ *      ~1.1 MB, read in place from NOR 0x28200000; it also starts Bluetooth on the HCI UART, see
+ *      test_ble_hci.c), firmware ready, driver/network stack started. Only on the first run (here or
+ *      in test 26); the driver then stays up until reset.
  *   2. Scan: at least one access point must be found (the list is printed by WPL_Scan).
  *   3. Connection: SSID and password are typed on the console (Enter on the SSID prompt reuses the
  *      last ones), the module joins the AP (WPA2/WPA3 or open) and must get an IPv4 address by DHCP.
@@ -48,10 +49,18 @@ static uint32_t elapsed_ms(TickType_t t0)
     return (uint32_t)(xTaskGetTickCount() - t0) * portTICK_PERIOD_MS;
 }
 
-static bool wifi_start(void)
+/* Start the Wi-Fi driver once (SDIO + firmware download); also used by test_ble_hci (combo firmware) */
+bool test_wifi_start(void)
 {
     TickType_t t0 = xTaskGetTickCount();
     wpl_ret_t r;
+
+    if (s_started)
+    {
+        PRINTF("Wi-Fi start     : already running (firmware loaded by an earlier run)\r\n");
+        return true;
+    }
+    PRINTF("Wi-Fi start     : MAYA-W276 (IW612) on uSDHC1, Wi-Fi/BT firmware download ...\r\n");
 
     r = WPL_Init();
     if (r != WPLRET_SUCCESS)
@@ -149,17 +158,9 @@ test_result_t test_wifi_basic(void)
 {
     uint32_t aps;
 
-    if (!s_started)
+    if (!test_wifi_start())
     {
-        PRINTF("Wi-Fi start     : MAYA-W276 (IW612) on uSDHC1, firmware download ...\r\n");
-        if (!wifi_start())
-        {
-            return TEST_FAIL;
-        }
-    }
-    else
-    {
-        PRINTF("Wi-Fi start     : already running (firmware loaded by an earlier run)\r\n");
+        return TEST_FAIL;
     }
 
     PRINTF("Scan            : ...\r\n");

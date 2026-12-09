@@ -51,8 +51,8 @@ static const test_item_t s_tests[] = {
     {23, "test_motor_en", NULL, "Motor Power EN"},
     {24, "test_wifi_sdio", test_wifi_sdio, "Wi-Fi SDIO 4-bit"},
     {25, "test_wifi_basic", test_wifi_basic, "Wi-Fi Firmware / AP"},
-    {26, "test_ble_hci", NULL, "BLE UART / HCI"},
-    {27, "test_wifi_antcfg", NULL, "Wi-Fi diversity config"},
+    {26, "test_ble_hci", test_ble_hci, "BLE UART / HCI [unverified]"},
+    {27, "test_wifi_antcfg", test_wifi_antcfg, "Wi-Fi diversity config [unverified]"},
 };
 
 #define TEST_COUNT (sizeof(s_tests) / sizeof(s_tests[0]))

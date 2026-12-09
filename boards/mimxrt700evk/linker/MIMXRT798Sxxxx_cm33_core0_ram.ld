@@ -24,7 +24,7 @@
 
 /*
  * L-100 BSP: SDK MIMXRT798Sxxxx_cm33_core0_ram.ld + Wi-Fi firmware region.
- * The Wi-Fi/BT module firmware blob (fw_cpu1, ~720 KB for IW612) is linked to the external NOR at
+ * The Wi-Fi/BT module firmware blob (fw_cpu1 / fw_cpu12 / fw_cpu2, up to ~1.1 MB for IW612) is linked to the external NOR at
  * 0x28200000 (m_wifi_fw) and read in place (XIP) by the Wi-Fi driver during firmware download.
  * It is outside the boot image (_image_size), so the boot ROM does not copy it to RAM.
  */
@@ -97,7 +97,9 @@ SECTIONS
   {
     . = ALIGN(4);
     __wifi_fw_start = .;
-    KEEP(*(.rodata.fw_cpu1))
+    KEEP(*(.rodata.fw_cpu1))  /* Wi-Fi only */
+    KEEP(*(.rodata.fw_cpu12)) /* Wi-Fi/BT combo */
+    KEEP(*(.rodata.fw_cpu2))  /* BT only */
     __wifi_fw_end = .;
   } > m_wifi_fw
 

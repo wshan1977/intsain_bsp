@@ -47,6 +47,11 @@ test_result_t test_wifi_basic(void);
 /* true once test_wifi_basic started the Wi-Fi driver (it then owns uSDHC1 until reset) */
 bool test_wifi_basic_active(void);
 
+/* Start the Wi-Fi driver and download the Wi-Fi/BT combo firmware once (test_wifi_basic.c) */
+bool test_wifi_start(void);
+test_result_t test_ble_hci(void);
+test_result_t test_wifi_antcfg(void);
+
 /* Called once at boot: prints reset cause and the result of a watchdog reset started by test_wdt */
 void test_wdt_check_reset(void);
 
